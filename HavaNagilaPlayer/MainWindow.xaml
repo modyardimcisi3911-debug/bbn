@@ -2,19 +2,17 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Free Money Player" Height="420" Width="340"
-        ResizeMode="NoResize" WindowStartupLocation="CenterScreen"
-        Background="#FFF9E9">
+        ResizeMode="NoResize" WindowStartupLocation="CenterScreen" Background="#FFF9E9">
   <Grid Margin="24">
     <Grid.RowDefinitions>
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="*" />
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" />
+      <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
     </Grid.RowDefinitions>
     <TextBlock Text="Free Money Player" HorizontalAlignment="Center" FontSize="24" FontWeight="Bold" Foreground="#182E59" />
-    <ComboBox Grid.Row="1" x:Name="SongPicker" SelectionChanged="SongPicker_SelectionChanged" HorizontalContentAlignment="Center" Margin="28,14,28,6" FontSize="14" />
+    <StackPanel Grid.Row="1" Margin="28,14,28,6">
+      <ComboBox x:Name="SongPicker" SelectionChanged="SongPicker_SelectionChanged" HorizontalContentAlignment="Center" FontSize="14" />
+      <Button Style="{StaticResource ControlButton}" Click="BrowseButton_Click" Content="＋ Add local MP3" HorizontalAlignment="Center" Margin="5,8,5,0" />
+    </StackPanel>
     <Button Grid.Row="2" Click="PlayButton_Click" Background="Transparent" BorderThickness="0" Cursor="Hand" ToolTip="Play">
       <Viewbox Width="138" Height="138"><Path Stroke="#1D4F91" StrokeThickness="8" StrokeLineJoin="Round" Data="M 50,4 L 96,84 L 4,84 Z M 50,96 L 4,16 L 96,16 Z" /></Viewbox>
     </Button>
@@ -22,11 +20,13 @@
       <TextBlock Text="Volume" VerticalAlignment="Center" Foreground="#596579" Margin="0,0,8,0" />
       <Slider x:Name="VolumeSlider" Width="150" Minimum="0" Maximum="1" Value="0.8" ValueChanged="VolumeSlider_ValueChanged" />
     </StackPanel>
-    <TextBlock Grid.Row="4" x:Name="StatusText" Text="Choose a song, then press the star" HorizontalAlignment="Center" Foreground="#596579" Margin="0,0,0,14" />
-    <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Center">
+    <TextBlock Grid.Row="4" x:Name="TimeText" Text="0:00 / 0:00" HorizontalAlignment="Center" Foreground="#596579" Margin="0,0,0,6" />
+    <TextBlock Grid.Row="5" x:Name="StatusText" Text="Choose a song, then press the star" HorizontalAlignment="Center" Foreground="#596579" Margin="0,0,0,14" />
+    <StackPanel Grid.Row="6" Orientation="Horizontal" HorizontalAlignment="Center">
       <Button Style="{StaticResource ControlButton}" Click="PauseButton_Click" Content="❚❚  Pause" />
       <Button Style="{StaticResource ControlButton}" Click="StopButton_Click" Content="■  Stop" />
       <Button Style="{StaticResource ControlButton}" Click="RewindButton_Click" Content="↶  Rewind" />
+      <Button Style="{StaticResource ControlButton}" Click="SkipButton_Click" Content="↷  Skip 5s" />
     </StackPanel>
   </Grid>
 </Window>
