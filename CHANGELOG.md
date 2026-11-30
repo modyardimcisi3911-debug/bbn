@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.3 — 2026-11-30
+
+### Changed
+
+- Enlarged the player window and Star of David play button.
+- Widened the control area so all playback buttons fit without clipping.
+- Rebuilt the standalone installer with the improved layout.
+
 ## v0.2 — 2026-11-29
 
 ### Added
